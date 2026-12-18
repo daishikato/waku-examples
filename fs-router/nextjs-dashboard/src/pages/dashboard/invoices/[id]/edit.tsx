@@ -5,7 +5,7 @@ import Breadcrumbs from '@/ui/invoices/breadcrumbs';
 import Form from '@/ui/invoices/edit-form';
 
 export default async function Page({
-  id,
+  params: { id },
 }: PageProps<'/dashboard/invoices/[id]/edit'>) {
   const [invoice, customers] = await Promise.all([
     fetchInvoiceById(id),

@@ -2,7 +2,9 @@ import type { PageProps } from 'waku/router';
 import { Photo } from '../../components/photo';
 import { photoIds } from '../../photos';
 
-export default async function PhotoPage({ id }: PageProps<'/photos/[id]'>) {
+export default async function PhotoPage({
+  params: { id },
+}: PageProps<'/photos/[id]'>) {
   return <Photo id={id} />;
 }
 

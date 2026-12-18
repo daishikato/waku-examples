@@ -28,7 +28,6 @@ export default adapter({
         <Slot id="App">
           <h3>A client element</h3>
         </Slot>,
-        { rscPath: '' },
       );
     }
   },
@@ -53,7 +52,6 @@ export default adapter({
       <Slot id="App">
         <h3>A client element</h3>
       </Slot>,
-      { rscPath },
     );
     await generateFile('index.html', res.body!);
   },

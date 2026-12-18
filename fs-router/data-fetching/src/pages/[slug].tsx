@@ -3,7 +3,9 @@ import type { PageProps } from 'waku/router';
 import { getPokemonPaths, toPath } from '../lib';
 import { pokemon } from '../lib/pokemon';
 
-export default async function PokemonPage({ slug }: PageProps<'/[slug]'>) {
+export default async function PokemonPage({
+  params: { slug },
+}: PageProps<'/[slug]'>) {
   const pokemon = await getPokemon(slug);
 
   if (!pokemon) {

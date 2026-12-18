@@ -75,7 +75,7 @@ const pages = createPages(
       render: 'static',
       path: '/nested/[id]',
       staticPaths: ['foo', 'bar'],
-      component: ({ id }) => (
+      component: ({ params: { id } }) => (
         <>
           <h2>Nested</h2>
           <h3>Static: {id}</h3>
@@ -86,7 +86,7 @@ const pages = createPages(
     createPage({
       render: 'dynamic',
       path: '/wild/[...id]',
-      component: ({ id }) => (
+      component: ({ params: { id } }) => (
         <>
           <h2>Wildcard</h2>
           <h3>Slug: {id.join('/')}</h3>
@@ -103,7 +103,7 @@ const pages = createPages(
     createPage({
       render: 'dynamic',
       path: '/nested/[id]',
-      component: ({ id }) => (
+      component: ({ params: { id } }) => (
         <>
           <h2>Nested</h2>
           <h3>Dynamic: {id}</h3>
@@ -114,7 +114,7 @@ const pages = createPages(
     createPage({
       render: 'dynamic',
       path: '/any/[...all]',
-      component: ({ all }) => <h2>Catch-all: {all.join('/')}</h2>,
+      component: ({ params: { all } }) => <h2>Catch-all: {all.join('/')}</h2>,
     }),
 
     // Custom Not Found page

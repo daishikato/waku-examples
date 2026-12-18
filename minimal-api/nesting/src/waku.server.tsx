@@ -32,7 +32,6 @@ export default adapter({
           InnerApp: <InnerApp count={0} />,
         }),
         <Slot id="App" />,
-        { rscPath: '' },
       );
     }
     if (input.type === 'http' && input.pathname === '/no-ssr') {

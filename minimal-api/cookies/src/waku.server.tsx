@@ -35,7 +35,6 @@ export default adapter(
           const response = await renderHtml(
             await renderRsc({ App: <App name={'Waku'} items={items} /> }),
             <Slot id="App" />,
-            { rscPath: '' },
           );
           response.headers.append('set-cookie', setCookie);
           return response;

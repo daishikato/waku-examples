@@ -9,8 +9,10 @@ import { CMS_NAME } from "@/lib/constants";
 import markdownToHtml from "@/lib/markdownToHtml";
 
 // The `slug` prop comes from the [slug] segment in the file name, the same way
-// Next.js passes `params.slug` — but it arrives as a plain prop, already resolved.
-export default async function Post({ slug }: PageProps<"/posts/[slug]">) {
+// Next.js passes `params` as a promise; Waku passes it already resolved.
+export default async function Post({
+  params: { slug },
+}: PageProps<"/posts/[slug]">) {
   const post = getPostBySlug(slug);
 
   const content = await markdownToHtml(post.content || "");

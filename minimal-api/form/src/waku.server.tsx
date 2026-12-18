@@ -30,7 +30,6 @@ export default adapter({
         await renderRsc({ App: <App name="Waku" /> }),
         <Slot id="App" />,
         {
-          rscPath: '',
           formState,
         },
       );
