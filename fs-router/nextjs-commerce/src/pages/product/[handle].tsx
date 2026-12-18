@@ -12,7 +12,7 @@ import type { PageProps } from "waku/router";
 import { Suspense } from "react";
 
 export default async function ProductPage({
-  handle,
+  params: { handle },
 }: PageProps<"/product/[handle]">) {
   const product = await getProduct(handle);
 

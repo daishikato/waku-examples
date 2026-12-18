@@ -8,7 +8,7 @@ import { defaultSort, sorting } from "lib/constants";
 import { baseUrl } from "lib/utils";
 
 export default async function CategoryPage({
-  collection: handle,
+  params: { collection: handle },
   query,
 }: PageProps<"/search/[collection]">) {
   const collection = await getCollection(handle);

@@ -29,9 +29,6 @@ export default adapter({
       return renderHtml(
         await renderRsc({ App: <App name="Waku" /> }),
         <Slot id="App" />,
-        {
-          rscPath: '',
-        },
       );
     }
   },
@@ -46,9 +43,6 @@ export default adapter({
     const res = await renderHtml(
       await renderRsc({ App: <App name="Waku" /> }),
       <Slot id="App" />,
-      {
-        rscPath: '',
-      },
     );
     await generateFile('index.html', res.body || '');
   },

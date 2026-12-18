@@ -11,9 +11,6 @@ export default adapter({
       return renderHtml(
         await renderRsc({ App: <App name="Waku" /> }),
         <Slot id="App" />,
-        {
-          rscPath: '',
-        },
       );
     }
   },
@@ -27,7 +24,7 @@ export default adapter({
     const stream = await renderRsc({ App: <App name="Waku" /> });
     const [stream1, stream2] = stream.tee();
     await generateFile(rscPathToFileName(rscPath), stream1);
-    const res = await renderHtml(stream2, <Slot id="App" />, { rscPath });
+    const res = await renderHtml(stream2, <Slot id="App" />);
     await generateFile('index.html', res.body!);
   },
 });

@@ -13,7 +13,6 @@ export default adapter({
       return renderHtml(
         await renderRsc({ App: <App name="Waku" rscParams={undefined} /> }),
         <Slot id="App" />,
-        { rscPath: '' },
       );
     }
   },
@@ -21,7 +20,7 @@ export default adapter({
     const stream = await renderRsc({
       App: <App name="Waku" rscParams={undefined} />,
     });
-    const res = await renderHtml(stream, <Slot id="App" />, { rscPath: '' });
+    const res = await renderHtml(stream, <Slot id="App" />);
     await generateFile('index.html', res.body!);
   },
 });

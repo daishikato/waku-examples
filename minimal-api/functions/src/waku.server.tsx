@@ -23,9 +23,6 @@ export default adapter({
         return renderHtml(
           await renderRsc({ App: <App name="Waku" /> }),
           <Slot id="App" />,
-          {
-            rscPath: '',
-          },
         );
       }
     }),
